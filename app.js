@@ -337,7 +337,15 @@ function checkDayCompletion(dayNumber) {
 
 function createQuizState(words) {
   const questionWords = shuffle(words);
-  return { words: questionWords, index: 0, selected: "", feedback: "", done: false };
+  return {
+    words: questionWords,
+    index: 0,
+    selected: "",
+    feedback: "",
+    feedbackType: "",
+    currentChoices: [],
+    done: false
+  };
 }
 
 function renderQuiz() {
@@ -365,9 +373,12 @@ function renderQuizScreen(words, doneRoute) {
 
   const word = quizState.words[quizState.index];
   const askEnglish = quizState.index % 2 === 0;
-  const allWords = getAllWords();
-  const distractors = sample(allWords.filter(item => item.word !== word.word), 3);
-  const choices = shuffle([word, ...distractors]);
+  if (!quizState.currentChoices.length) {
+    const allWords = getAllWords();
+    const distractors = sample(allWords.filter(item => item.word !== word.word), 3);
+    quizState.currentChoices = shuffle([word, ...distractors]);
+  }
+  const choices = quizState.currentChoices;
   const prompt = askEnglish ? word.meaning : word.word;
 
   app.innerHTML = `
@@ -377,7 +388,7 @@ function renderQuizScreen(words, doneRoute) {
       <p class="big-word" style="font-size: 1.8rem;">${prompt}</p>
     </section>
     <section class="choice-grid" id="choiceGrid"></section>
-    <p class="feedback ${quizState.feedback.includes("Correct") ? "good" : "bad"}">${quizState.feedback}</p>
+    <p class="feedback ${quizState.feedbackType}">${quizState.feedback}</p>
   `;
 
   const choiceGrid = document.querySelector("#choiceGrid");
@@ -394,6 +405,7 @@ function renderQuizScreen(words, doneRoute) {
     button.addEventListener("click", () => {
       quizState.selected = button.textContent;
       quizState.feedback = isCorrect ? "Correct +8 XP" : `Wrong. Correct answer: ${askEnglish ? word.word : word.meaning}`;
+      quizState.feedbackType = isCorrect ? "good" : "bad";
       if (isCorrect) {
         updateStreak();
         progress.xp += 8;
@@ -409,9 +421,11 @@ function renderQuizScreen(words, doneRoute) {
         quizState.index += 1;
         quizState.selected = "";
         quizState.feedback = "";
+        quizState.feedbackType = "";
+        quizState.currentChoices = [];
         quizState.done = quizState.index >= quizState.words.length;
         renderQuizScreen(words, doneRoute);
-      }, 850);
+      }, isCorrect ? 1100 : 2200);
     });
     choiceGrid.append(button);
   });
@@ -431,13 +445,17 @@ function renderMatching() {
       left: shuffle(selectedWords),
       right: shuffle(selectedWords),
       selectedWord: "",
+      lastWord: "",
+      lastMeaning: "",
+      feedbackType: "",
+      readyToComplete: false,
       matched: {},
       feedback: ""
     };
   }
 
   const completed = Object.keys(matchState.matched).length === matchState.left.length;
-  if (completed) {
+  if (completed && matchState.readyToComplete) {
     renderCompletion("Matching complete. Clean set.", () => setRoute("day", { day: route.day }));
     return;
   }
@@ -445,7 +463,7 @@ function renderMatching() {
   app.innerHTML = `
     <section class="panel">
       <h2>Match words with meanings</h2>
-      <p class="feedback ${matchState.feedback.includes("Correct") ? "good" : "bad"}">${matchState.feedback}</p>
+      <p class="feedback ${matchState.feedbackType}">${matchState.feedback}</p>
     </section>
     <section class="match-board">
       <div class="match-column" id="leftMatches"></div>
@@ -462,10 +480,15 @@ function renderMatching() {
     button.className = "match-item";
     button.textContent = word.word;
     button.classList.toggle("is-selected", matchState.selectedWord === id);
-    button.classList.toggle("is-disabled", matchState.matched[id]);
+    button.classList.toggle("is-correct", matchState.lastWord === id && matchState.feedbackType === "good");
+    button.classList.toggle("is-wrong", matchState.lastWord === id && matchState.feedbackType === "bad");
+    button.classList.toggle("is-disabled", Boolean(matchState.matched[id]));
     button.addEventListener("click", () => {
       matchState.selectedWord = id;
       matchState.feedback = "";
+      matchState.feedbackType = "";
+      matchState.lastWord = "";
+      matchState.lastMeaning = "";
       renderMatching();
     });
     left.append(button);
@@ -476,7 +499,9 @@ function renderMatching() {
     const button = document.createElement("button");
     button.className = "match-item";
     button.textContent = word.meaning;
-    button.classList.toggle("is-disabled", matchState.matched[id]);
+    button.classList.toggle("is-correct", matchState.lastMeaning === id && matchState.feedbackType === "good");
+    button.classList.toggle("is-wrong", matchState.lastMeaning === id && matchState.feedbackType === "bad");
+    button.classList.toggle("is-disabled", Boolean(matchState.matched[id]));
     button.addEventListener("click", () => checkMatch(word));
     right.append(button);
   });
@@ -486,22 +511,39 @@ function checkMatch(word) {
   const id = getWordId(word);
   if (!matchState.selectedWord) {
     matchState.feedback = "Choose an English word first.";
+    matchState.feedbackType = "bad";
+    matchState.lastWord = "";
+    matchState.lastMeaning = id;
     renderMatching();
     return;
   }
 
+  matchState.lastWord = matchState.selectedWord;
+  matchState.lastMeaning = id;
+
   if (matchState.selectedWord === id) {
     matchState.matched[id] = true;
     matchState.feedback = "Correct +6 XP";
+    matchState.feedbackType = "good";
     progress.xp += 6;
     updateStreak();
     saveProgress();
   } else {
     matchState.feedback = "Wrong match. Try again.";
+    matchState.feedbackType = "bad";
   }
 
   matchState.selectedWord = "";
   renderMatching();
+
+  const completed = Object.keys(matchState.matched).length === matchState.left.length;
+  if (completed) {
+    setTimeout(() => {
+      if (!matchState) return;
+      matchState.readyToComplete = true;
+      renderMatching();
+    }, 1000);
+  }
 }
 
 function getWeakWords() {

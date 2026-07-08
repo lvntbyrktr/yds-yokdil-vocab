@@ -1,9 +1,9 @@
-const CACHE_NAME = "yds-yokdil-vocab-v4";
+const CACHE_NAME = "yds-yokdil-vocab-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
-  "./app.js",
+  "./app.js?v=4",
   "./words.js?v=4",
   "./manifest.json"
 ];
