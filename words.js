@@ -1,0 +1,622 @@
+const vocabulary = [
+  {
+    day: 1,
+    words: [
+      {
+        word: "trifling",
+        meaning: "önemsiz",
+        synonyms: ["trivial", "unimportant", "insignificant"],
+        antonyms: ["important", "significant"],
+        example: "It was such a trifling sum of money to argue about."
+      },
+      {
+        word: "abundant",
+        meaning: "bol, çok miktarda",
+        synonyms: ["plentiful", "ample", "copious"],
+        antonyms: ["scarce", "limited"],
+        example: "The region has abundant natural resources."
+      },
+      {
+        word: "adhere",
+        meaning: "bağlı kalmak, yapışmak",
+        synonyms: ["stick", "cling", "follow"],
+        antonyms: ["detach", "ignore"],
+        example: "Researchers must adhere to ethical standards."
+      },
+      {
+        word: "adverse",
+        meaning: "olumsuz, ters",
+        synonyms: ["unfavorable", "harmful", "negative"],
+        antonyms: ["favorable", "beneficial"],
+        example: "The drug may have adverse effects in some patients."
+      },
+      {
+        word: "advocate",
+        meaning: "savunmak, desteklemek",
+        synonyms: ["support", "promote", "recommend"],
+        antonyms: ["oppose", "reject"],
+        example: "Many experts advocate regular exercise."
+      },
+      {
+        word: "ambiguous",
+        meaning: "belirsiz, iki anlama gelebilen",
+        synonyms: ["unclear", "vague", "equivocal"],
+        antonyms: ["clear", "explicit"],
+        example: "The results were ambiguous and required further study."
+      },
+      {
+        word: "assess",
+        meaning: "değerlendirmek",
+        synonyms: ["evaluate", "estimate", "judge"],
+        antonyms: ["ignore", "neglect"],
+        example: "The committee will assess the impact of the policy."
+      },
+      {
+        word: "attain",
+        meaning: "elde etmek, ulaşmak",
+        synonyms: ["achieve", "reach", "obtain"],
+        antonyms: ["fail", "lose"],
+        example: "Students can attain better results with consistent practice."
+      },
+      {
+        word: "cease",
+        meaning: "sona ermek, durdurmak",
+        synonyms: ["stop", "end", "halt"],
+        antonyms: ["continue", "begin"],
+        example: "The company decided to cease production of the old model."
+      },
+      {
+        word: "coherent",
+        meaning: "tutarlı, anlaşılır",
+        synonyms: ["logical", "consistent", "clear"],
+        antonyms: ["confused", "incoherent"],
+        example: "A coherent argument is easier to follow."
+      },
+      {
+        word: "consequence",
+        meaning: "sonuç",
+        synonyms: ["result", "outcome", "effect"],
+        antonyms: ["cause", "origin"],
+        example: "One consequence of pollution is poor air quality."
+      },
+      {
+        word: "considerable",
+        meaning: "önemli ölçüde, kayda değer",
+        synonyms: ["significant", "substantial", "notable"],
+        antonyms: ["minor", "slight"],
+        example: "The project requires considerable time and effort."
+      },
+      {
+        word: "decline",
+        meaning: "azalmak, reddetmek",
+        synonyms: ["decrease", "fall", "refuse"],
+        antonyms: ["increase", "accept"],
+        example: "The number of applicants began to decline."
+      },
+      {
+        word: "derive",
+        meaning: "elde etmek, kaynaklanmak",
+        synonyms: ["obtain", "originate", "come from"],
+        antonyms: ["create", "invent"],
+        example: "Many English words derive from Latin."
+      },
+      {
+        word: "diminish",
+        meaning: "azaltmak, azalmak",
+        synonyms: ["reduce", "lessen", "decrease"],
+        antonyms: ["increase", "expand"],
+        example: "The treatment can diminish the symptoms."
+      },
+      {
+        word: "elaborate",
+        meaning: "ayrıntılı; detaylandırmak",
+        synonyms: ["detailed", "explain", "expand"],
+        antonyms: ["simple", "summarize"],
+        example: "The author gives an elaborate explanation of the theory."
+      },
+      {
+        word: "evident",
+        meaning: "açık, belirgin",
+        synonyms: ["clear", "obvious", "apparent"],
+        antonyms: ["hidden", "unclear"],
+        example: "It was evident that the method was effective."
+      },
+      {
+        word: "inevitable",
+        meaning: "kaçınılmaz",
+        synonyms: ["unavoidable", "certain", "inescapable"],
+        antonyms: ["avoidable", "unlikely"],
+        example: "Some change is inevitable in a growing organization."
+      },
+      {
+        word: "maintain",
+        meaning: "sürdürmek, iddia etmek",
+        synonyms: ["preserve", "continue", "claim"],
+        antonyms: ["abandon", "stop"],
+        example: "The body must maintain a stable temperature."
+      },
+      {
+        word: "subsequent",
+        meaning: "sonraki, ardından gelen",
+        synonyms: ["following", "later", "successive"],
+        antonyms: ["previous", "prior"],
+        example: "Subsequent studies supported the original findings."
+      }
+    ]
+  },
+  {
+    day: 2,
+    words: [
+      { word: "relentlessly", meaning: "amansızca, sürekli şekilde", synonyms: [], antonyms: [], example: "" },
+      { word: "migration", meaning: "göç", synonyms: [], antonyms: [], example: "" },
+      { word: "nullify", meaning: "geçersiz kılmak", synonyms: [], antonyms: [], example: "" },
+      { word: "obesity", meaning: "obezite, aşırı şişmanlık", synonyms: [], antonyms: [], example: "" },
+      { word: "poison", meaning: "zehir; zehirlemek", synonyms: [], antonyms: [], example: "" },
+      { word: "susceptible", meaning: "yatkın, duyarlı", synonyms: [], antonyms: [], example: "" },
+      { word: "specify", meaning: "belirtmek, ayrıntılandırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "supplant", meaning: "yerini almak", synonyms: [], antonyms: [], example: "" },
+      { word: "hostile", meaning: "düşmanca", synonyms: [], antonyms: [], example: "" },
+      { word: "dilate", meaning: "genişlemek, genişletmek", synonyms: [], antonyms: [], example: "" },
+      { word: "deal", meaning: "anlaşma; ilgilenmek", synonyms: [], antonyms: [], example: "" },
+      { word: "decade", meaning: "on yıl", synonyms: [], antonyms: [], example: "" },
+      { word: "contempt", meaning: "küçümseme, hor görme", synonyms: [], antonyms: [], example: "" },
+      { word: "content", meaning: "içerik; memnun", synonyms: [], antonyms: [], example: "" },
+      { word: "punctual", meaning: "dakik", synonyms: [], antonyms: [], example: "" },
+      { word: "adjourn", meaning: "ertelemek, ara vermek", synonyms: [], antonyms: [], example: "" },
+      { word: "assign", meaning: "atamak, görevlendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "track", meaning: "iz; takip etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "treasure", meaning: "hazine; değer vermek", synonyms: [], antonyms: [], example: "" },
+      { word: "threat", meaning: "tehdit", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 3,
+    words: [
+      { word: "attach", meaning: "eklemek, bağlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "attitude", meaning: "tutum, tavır", synonyms: [], antonyms: [], example: "" },
+      { word: "apathy", meaning: "ilgisizlik, kayıtsızlık", synonyms: [], antonyms: [], example: "" },
+      { word: "annihilation", meaning: "yok etme, imha", synonyms: [], antonyms: [], example: "" },
+      { word: "consolidate", meaning: "sağlamlaştırmak, birleştirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "coerce", meaning: "zorlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "compete", meaning: "rekabet etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "defect", meaning: "kusur, hata", synonyms: [], antonyms: [], example: "" },
+      { word: "corresponding", meaning: "karşılık gelen, ilgili", synonyms: [], antonyms: [], example: "" },
+      { word: "despise", meaning: "hor görmek, küçümsemek", synonyms: [], antonyms: [], example: "" },
+      { word: "expend", meaning: "harcamak, sarf etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "entitle", meaning: "hak vermek, adlandırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "erroneous", meaning: "hatalı, yanlış", synonyms: [], antonyms: [], example: "" },
+      { word: "illustrate", meaning: "örneklemek, açıklamak", synonyms: [], antonyms: [], example: "" },
+      { word: "influx", meaning: "akın, giriş", synonyms: [], antonyms: [], example: "" },
+      { word: "grumble", meaning: "homurdanmak, şikayet etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "profound", meaning: "derin, kapsamlı", synonyms: [], antonyms: [], example: "" },
+      { word: "obligation", meaning: "yükümlülük, zorunluluk", synonyms: [], antonyms: [], example: "" },
+      { word: "momentum", meaning: "ivme, hız kazanma", synonyms: [], antonyms: [], example: "" },
+      { word: "menace", meaning: "tehdit, tehlike", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 4,
+    words: [
+      { word: "mature", meaning: "olgun; olgunlaşmak", synonyms: [], antonyms: [], example: "" },
+      { word: "negotiate", meaning: "müzakere etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "pose", meaning: "oluşturmak, ortaya koymak", synonyms: [], antonyms: [], example: "" },
+      { word: "just", meaning: "adil; sadece", synonyms: [], antonyms: [], example: "" },
+      { word: "gorgeous", meaning: "çok güzel, muhteşem", synonyms: [], antonyms: [], example: "" },
+      { word: "incredible", meaning: "inanılmaz", synonyms: [], antonyms: [], example: "" },
+      { word: "extremely", meaning: "son derece", synonyms: [], antonyms: [], example: "" },
+      { word: "exaggerate", meaning: "abartmak", synonyms: [], antonyms: [], example: "" },
+      { word: "exhaust", meaning: "tüketmek, yormak", synonyms: [], antonyms: [], example: "" },
+      { word: "discriminate", meaning: "ayrım yapmak", synonyms: [], antonyms: [], example: "" },
+      { word: "dismiss", meaning: "reddetmek, işten çıkarmak", synonyms: [], antonyms: [], example: "" },
+      { word: "custody", meaning: "velayet, gözaltı", synonyms: [], antonyms: [], example: "" },
+      { word: "common", meaning: "yaygın, ortak", synonyms: [], antonyms: [], example: "" },
+      { word: "commerce", meaning: "ticaret", synonyms: [], antonyms: [], example: "" },
+      { word: "ambition", meaning: "hırs, istek", synonyms: [], antonyms: [], example: "" },
+      { word: "absurd", meaning: "saçma", synonyms: [], antonyms: [], example: "" },
+      { word: "absorb", meaning: "emmek, içine almak", synonyms: [], antonyms: [], example: "" },
+      { word: "apprehension", meaning: "endişe, kaygı", synonyms: [], antonyms: [], example: "" },
+      { word: "assure", meaning: "temin etmek, güvence vermek", synonyms: [], antonyms: [], example: "" },
+      { word: "shortage", meaning: "kıtlık, eksiklik", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 5,
+    words: [
+      { word: "tempt", meaning: "ayartmak, cezbetmek", synonyms: [], antonyms: [], example: "" },
+      { word: "ultimate", meaning: "nihai, en son", synonyms: [], antonyms: [], example: "" },
+      { word: "ascend", meaning: "yükselmek, tırmanmak", synonyms: [], antonyms: [], example: "" },
+      { word: "assault", meaning: "saldırı; saldırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "compulsory", meaning: "zorunlu", synonyms: [], antonyms: [], example: "" },
+      { word: "discern", meaning: "ayırt etmek, fark etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "devoid", meaning: "yoksun, mahrum", synonyms: [], antonyms: [], example: "" },
+      { word: "evacuate", meaning: "tahliye etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "implicate", meaning: "ilişkilendirmek, suçlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "happen to", meaning: "tesadüfen olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "gauge", meaning: "ölçmek, değerlendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "surveillance", meaning: "gözetim, izleme", synonyms: [], antonyms: [], example: "" },
+      { word: "sparse", meaning: "seyrek, az", synonyms: [], antonyms: [], example: "" },
+      { word: "superficial", meaning: "yüzeysel", synonyms: [], antonyms: [], example: "" },
+      { word: "pledge", meaning: "söz vermek; vaat", synonyms: [], antonyms: [], example: "" },
+      { word: "notorious", meaning: "kötü şöhretli", synonyms: [], antonyms: [], example: "" },
+      { word: "onslaught", meaning: "şiddetli saldırı", synonyms: [], antonyms: [], example: "" },
+      { word: "permanent", meaning: "kalıcı", synonyms: [], antonyms: [], example: "" },
+      { word: "relative", meaning: "göreceli; akraba", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 5-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 6,
+    words: [
+      { word: "reputation", meaning: "itibar, ün", synonyms: [], antonyms: [], example: "" },
+      { word: "reconciliation", meaning: "uzlaşma, barışma", synonyms: [], antonyms: [], example: "" },
+      { word: "prevail", meaning: "hüküm sürmek, galip gelmek", synonyms: [], antonyms: [], example: "" },
+      { word: "probe", meaning: "soruşturmak, incelemek", synonyms: [], antonyms: [], example: "" },
+      { word: "keen", meaning: "istekli, keskin", synonyms: [], antonyms: [], example: "" },
+      { word: "forgery", meaning: "sahtecilik", synonyms: [], antonyms: [], example: "" },
+      { word: "grateful", meaning: "minnettar", synonyms: [], antonyms: [], example: "" },
+      { word: "imperative", meaning: "zorunlu, çok önemli", synonyms: [], antonyms: [], example: "" },
+      { word: "erudite", meaning: "bilgili, alim", synonyms: [], antonyms: [], example: "" },
+      { word: "equip", meaning: "donatmak", synonyms: [], antonyms: [], example: "" },
+      { word: "dominate", meaning: "hakim olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "comprehend", meaning: "anlamak, kavramak", synonyms: [], antonyms: [], example: "" },
+      { word: "considerate", meaning: "düşünceli, anlayışlı", synonyms: [], antonyms: [], example: "" },
+      { word: "arrogant", meaning: "kibirli", synonyms: [], antonyms: [], example: "" },
+      { word: "advocate", meaning: "savunmak, desteklemek", synonyms: [], antonyms: [], example: "" },
+      { word: "viable", meaning: "uygulanabilir, yaşayabilir", synonyms: [], antonyms: [], example: "" },
+      { word: "volatility", meaning: "değişkenlik, oynaklık", synonyms: [], antonyms: [], example: "" },
+      { word: "volunteer", meaning: "gönüllü; gönüllü olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "sluggish", meaning: "yavaş, durgun", synonyms: [], antonyms: [], example: "" },
+      { word: "solidarity", meaning: "dayanışma", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 7,
+    words: [
+      { word: "adjust", meaning: "ayarlamak, uyum sağlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "contain", meaning: "içermek, kontrol altına almak", synonyms: [], antonyms: [], example: "" },
+      { word: "daring", meaning: "cesur, gözü pek", synonyms: [], antonyms: [], example: "" },
+      { word: "curtail", meaning: "kısıtlamak, azaltmak", synonyms: [], antonyms: [], example: "" },
+      { word: "credible", meaning: "güvenilir, inanılır", synonyms: [], antonyms: [], example: "" },
+      { word: "dispute", meaning: "anlaşmazlık; itiraz etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "discreet", meaning: "ihtiyatlı, ketum", synonyms: [], antonyms: [], example: "" },
+      { word: "dismay", meaning: "dehşete düşürmek, kaygı", synonyms: [], antonyms: [], example: "" },
+      { word: "impede", meaning: "engellemek", synonyms: [], antonyms: [], example: "" },
+      { word: "illegible", meaning: "okunaksız", synonyms: [], antonyms: [], example: "" },
+      { word: "inherent", meaning: "doğuştan gelen, özünde olan", synonyms: [], antonyms: [], example: "" },
+      { word: "inhibit", meaning: "engellemek, baskılamak", synonyms: [], antonyms: [], example: "" },
+      { word: "forecast", meaning: "tahmin; tahmin etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "foresee", meaning: "öngörmek", synonyms: [], antonyms: [], example: "" },
+      { word: "justify", meaning: "haklı çıkarmak, gerekçelendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "pros and cons", meaning: "artılar ve eksiler", synonyms: [], antonyms: [], example: "" },
+      { word: "potent", meaning: "güçlü, etkili", synonyms: [], antonyms: [], example: "" },
+      { word: "manifest", meaning: "açık, belirgin; göstermek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 7-19", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 7-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 8,
+    words: [
+      { word: "modify", meaning: "değiştirmek, düzenlemek", synonyms: [], antonyms: [], example: "" },
+      { word: "mitigate", meaning: "hafifletmek, azaltmak", synonyms: [], antonyms: [], example: "" },
+      { word: "obstinate", meaning: "inatçı", synonyms: [], antonyms: [], example: "" },
+      { word: "intrinsic", meaning: "içsel, özünde olan", synonyms: [], antonyms: [], example: "" },
+      { word: "fatal", meaning: "ölümcül", synonyms: [], antonyms: [], example: "" },
+      { word: "hasty", meaning: "aceleci", synonyms: [], antonyms: [], example: "" },
+      { word: "impact", meaning: "etki; etkilemek", synonyms: [], antonyms: [], example: "" },
+      { word: "inadequate", meaning: "yetersiz", synonyms: [], antonyms: [], example: "" },
+      { word: "diffuse", meaning: "yaymak, dağınık", synonyms: [], antonyms: [], example: "" },
+      { word: "dwarf", meaning: "cüce; küçük göstermek", synonyms: [], antonyms: [], example: "" },
+      { word: "entrepreneur", meaning: "girişimci", synonyms: [], antonyms: [], example: "" },
+      { word: "convert", meaning: "dönüştürmek", synonyms: [], antonyms: [], example: "" },
+      { word: "deduce", meaning: "sonuç çıkarmak", synonyms: [], antonyms: [], example: "" },
+      { word: "from", meaning: "-den, -dan", synonyms: [], antonyms: [], example: "" },
+      { word: "deliberately", meaning: "kasten, bilerek", synonyms: [], antonyms: [], example: "" },
+      { word: "accuse", meaning: "suçlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "accustomed to", meaning: "alışkın olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "arbitrary", meaning: "keyfi, rastgele", synonyms: [], antonyms: [], example: "" },
+      { word: "arise", meaning: "ortaya çıkmak, doğmak", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 8-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 9,
+    words: [
+      { word: "ban", meaning: "yasaklamak; yasak", synonyms: [], antonyms: [], example: "" },
+      { word: "pursue", meaning: "takip etmek, peşinden gitmek", synonyms: [], antonyms: [], example: "" },
+      { word: "affiliate", meaning: "bağlı kuruluş; ilişkilendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "affluent", meaning: "varlıklı, zengin", synonyms: [], antonyms: [], example: "" },
+      { word: "convene", meaning: "toplanmak, toplamak", synonyms: [], antonyms: [], example: "" },
+      { word: "damage", meaning: "zarar; zarar vermek", synonyms: [], antonyms: [], example: "" },
+      { word: "coincide", meaning: "çakışmak, aynı zamana denk gelmek", synonyms: [], antonyms: [], example: "" },
+      { word: "enormous", meaning: "çok büyük, muazzam", synonyms: [], antonyms: [], example: "" },
+      { word: "dissolve", meaning: "çözülmek, feshetmek", synonyms: [], antonyms: [], example: "" },
+      { word: "hurricane", meaning: "kasırga", synonyms: [], antonyms: [], example: "" },
+      { word: "hinder", meaning: "engellemek", synonyms: [], antonyms: [], example: "" },
+      { word: "horizontal", meaning: "yatay", synonyms: [], antonyms: [], example: "" },
+      { word: "instinct", meaning: "içgüdü", synonyms: [], antonyms: [], example: "" },
+      { word: "indefinitely", meaning: "süresiz olarak", synonyms: [], antonyms: [], example: "" },
+      { word: "guilt", meaning: "suçluluk", synonyms: [], antonyms: [], example: "" },
+      { word: "quantity", meaning: "miktar", synonyms: [], antonyms: [], example: "" },
+      { word: "paradise", meaning: "cennet", synonyms: [], antonyms: [], example: "" },
+      { word: "mandatory", meaning: "zorunlu", synonyms: [], antonyms: [], example: "" },
+      { word: "repeal", meaning: "yürürlükten kaldırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "litter", meaning: "çöp; etrafa çöp atmak", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 10,
+    words: [
+      { word: "merciful", meaning: "merhametli", synonyms: [], antonyms: [], example: "" },
+      { word: "recruit", meaning: "işe almak, asker toplamak", synonyms: [], antonyms: [], example: "" },
+      { word: "moist", meaning: "nemli", synonyms: [], antonyms: [], example: "" },
+      { word: "nuisance", meaning: "rahatsızlık, baş belası", synonyms: [], antonyms: [], example: "" },
+      { word: "nurture", meaning: "beslemek, yetiştirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "split", meaning: "bölmek, ayrılmak", synonyms: [], antonyms: [], example: "" },
+      { word: "genuine", meaning: "gerçek, samimi", synonyms: [], antonyms: [], example: "" },
+      { word: "gigantic", meaning: "devasa", synonyms: [], antonyms: [], example: "" },
+      { word: "dispose", meaning: "elden çıkarmak, düzenlemek", synonyms: [], antonyms: [], example: "" },
+      { word: "dull", meaning: "sıkıcı, donuk", synonyms: [], antonyms: [], example: "" },
+      { word: "disdain", meaning: "küçümseme, hor görme", synonyms: [], antonyms: [], example: "" },
+      { word: "establish", meaning: "kurmak, oluşturmak", synonyms: [], antonyms: [], example: "" },
+      { word: "exploit", meaning: "sömürmek, yararlanmak", synonyms: [], antonyms: [], example: "" },
+      { word: "extend", meaning: "uzatmak, genişletmek", synonyms: [], antonyms: [], example: "" },
+      { word: "collaborate", meaning: "iş birliği yapmak", synonyms: [], antonyms: [], example: "" },
+      { word: "craft", meaning: "zanaat; ustalıkla yapmak", synonyms: [], antonyms: [], example: "" },
+      { word: "delusion", meaning: "yanılgı, kuruntu", synonyms: [], antonyms: [], example: "" },
+      { word: "altitude", meaning: "yükseklik, rakım", synonyms: [], antonyms: [], example: "" },
+      { word: "ability", meaning: "yetenek, beceri", synonyms: [], antonyms: [], example: "" },
+      { word: "shipment", meaning: "sevkiyat, gönderi", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 11,
+    words: [
+      { word: "severe", meaning: "şiddetli, ciddi", synonyms: [], antonyms: [], example: "" },
+      { word: "withhold", meaning: "alıkoymak, vermemek", synonyms: [], antonyms: [], example: "" },
+      { word: "withstand", meaning: "dayanmak, karşı koymak", synonyms: [], antonyms: [], example: "" },
+      { word: "rival", meaning: "rakip", synonyms: [], antonyms: [], example: "" },
+      { word: "zest", meaning: "coşku, heves", synonyms: [], antonyms: [], example: "" },
+      { word: "vintage", meaning: "eski, klasik", synonyms: [], antonyms: [], example: "" },
+      { word: "verify", meaning: "doğrulamak", synonyms: [], antonyms: [], example: "" },
+      { word: "vermin", meaning: "haşere", synonyms: [], antonyms: [], example: "" },
+      { word: "unilateral", meaning: "tek taraflı", synonyms: [], antonyms: [], example: "" },
+      { word: "vacuum", meaning: "boşluk; vakum", synonyms: [], antonyms: [], example: "" },
+      { word: "acquire", meaning: "edinmek, kazanmak", synonyms: [], antonyms: [], example: "" },
+      { word: "adopt", meaning: "benimsemek, evlat edinmek", synonyms: [], antonyms: [], example: "" },
+      { word: "clumsy", meaning: "sakar, beceriksiz", synonyms: [], antonyms: [], example: "" },
+      { word: "excavate", meaning: "kazmak, ortaya çıkarmak", synonyms: [], antonyms: [], example: "" },
+      { word: "enlighten", meaning: "aydınlatmak, bilgilendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "diverge", meaning: "ayrılmak, farklılaşmak", synonyms: [], antonyms: [], example: "" },
+      { word: "rampant", meaning: "yaygın, kontrolsüz", synonyms: [], antonyms: [], example: "" },
+      { word: "perplex", meaning: "şaşırtmak, kafasını karıştırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "rebel", meaning: "isyancı; isyan etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "massive", meaning: "çok büyük, ağır", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 12,
+    words: [
+      { word: "renown", meaning: "ün, şöhret", synonyms: [], antonyms: [], example: "" },
+      { word: "neat", meaning: "düzenli, temiz", synonyms: [], antonyms: [], example: "" },
+      { word: "quality", meaning: "kalite, nitelik", synonyms: [], antonyms: [], example: "" },
+      { word: "plain", meaning: "sade, açık", synonyms: [], antonyms: [], example: "" },
+      { word: "glitter", meaning: "parıltı; parlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "gaze", meaning: "bakış; dikkatle bakmak", synonyms: [], antonyms: [], example: "" },
+      { word: "impulsive", meaning: "ani, düşünmeden yapılan", synonyms: [], antonyms: [], example: "" },
+      { word: "hitherto", meaning: "şimdiye kadar", synonyms: [], antonyms: [], example: "" },
+      { word: "diligent", meaning: "çalışkan, gayretli", synonyms: [], antonyms: [], example: "" },
+      { word: "encounter", meaning: "karşılaşmak; karşılaşma", synonyms: [], antonyms: [], example: "" },
+      { word: "evaporate", meaning: "buharlaşmak", synonyms: [], antonyms: [], example: "" },
+      { word: "evoke", meaning: "çağrıştırmak, uyandırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "fallacy", meaning: "yanılgı, yanlış inanç", synonyms: [], antonyms: [], example: "" },
+      { word: "concede", meaning: "kabul etmek, teslim olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "curb", meaning: "dizginlemek, sınırlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "allocate", meaning: "tahsis etmek, ayırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "bustle", meaning: "telaş, koşuşturma", synonyms: [], antonyms: [], example: "" },
+      { word: "apparent", meaning: "açık, görünür", synonyms: [], antonyms: [], example: "" },
+      { word: "associate", meaning: "ilişkilendirmek; ortak", synonyms: [], antonyms: [], example: "" },
+      { word: "asset", meaning: "varlık, değerli şey", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 13,
+    words: [
+      { word: "austere", meaning: "sert, sade", synonyms: [], antonyms: [], example: "" },
+      { word: "bluntly", meaning: "açıkça, patavatsızca", synonyms: [], antonyms: [], example: "" },
+      { word: "anticipate", meaning: "beklemek, öngörmek", synonyms: [], antonyms: [], example: "" },
+      { word: "ailment", meaning: "rahatsızlık, hastalık", synonyms: [], antonyms: [], example: "" },
+      { word: "accompany", meaning: "eşlik etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "accordingly", meaning: "buna göre, dolayısıyla", synonyms: [], antonyms: [], example: "" },
+      { word: "abduct", meaning: "kaçırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "shift", meaning: "değişmek, kaydırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "secular", meaning: "laik, dünyevi", synonyms: [], antonyms: [], example: "" },
+      { word: "course", meaning: "ders, süreç, rota", synonyms: [], antonyms: [], example: "" },
+      { word: "depart", meaning: "ayrılmak, hareket etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "constrain", meaning: "kısıtlamak, zorlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "deviate", meaning: "sapmak, ayrılmak", synonyms: [], antonyms: [], example: "" },
+      { word: "devout", meaning: "dindar, içten bağlı", synonyms: [], antonyms: [], example: "" },
+      { word: "drought", meaning: "kuraklık", synonyms: [], antonyms: [], example: "" },
+      { word: "eligible", meaning: "uygun, hak sahibi", synonyms: [], antonyms: [], example: "" },
+      { word: "fulfill", meaning: "yerine getirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "harass", meaning: "taciz etmek, rahatsız etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "peak", meaning: "zirve; doruğa ulaşmak", synonyms: [], antonyms: [], example: "" },
+      { word: "outweigh", meaning: "daha ağır basmak", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 14,
+    words: [
+      { word: "precise", meaning: "kesin, tam", synonyms: [], antonyms: [], example: "" },
+      { word: "raise", meaning: "yükseltmek, artırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "gratify", meaning: "memnun etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "illicit", meaning: "yasadışı", synonyms: [], antonyms: [], example: "" },
+      { word: "insult", meaning: "hakaret; hakaret etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "cite", meaning: "alıntı yapmak, belirtmek", synonyms: [], antonyms: [], example: "" },
+      { word: "defeat", meaning: "yenmek; yenilgi", synonyms: [], antonyms: [], example: "" },
+      { word: "decree", meaning: "kararname, hüküm", synonyms: [], antonyms: [], example: "" },
+      { word: "convince", meaning: "ikna etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "revoke", meaning: "iptal etmek, geri almak", synonyms: [], antonyms: [], example: "" },
+      { word: "wipe out", meaning: "yok etmek, silip süpürmek", synonyms: [], antonyms: [], example: "" },
+      { word: "wisdom", meaning: "bilgelik", synonyms: [], antonyms: [], example: "" },
+      { word: "withdraw", meaning: "geri çekmek, çekilmek", synonyms: [], antonyms: [], example: "" },
+      { word: "unique", meaning: "eşsiz, benzersiz", synonyms: [], antonyms: [], example: "" },
+      { word: "prey", meaning: "av", synonyms: [], antonyms: [], example: "" },
+      { word: "unrest", meaning: "huzursuzluk, karışıklık", synonyms: [], antonyms: [], example: "" },
+      { word: "verge", meaning: "eşiğinde olmak, kenar", synonyms: [], antonyms: [], example: "" },
+      { word: "trend", meaning: "eğilim, trend", synonyms: [], antonyms: [], example: "" },
+      { word: "amass", meaning: "biriktirmek, toplamak", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 14-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 15,
+    words: [
+      { word: "adequate", meaning: "yeterli", synonyms: [], antonyms: [], example: "" },
+      { word: "thrive", meaning: "gelişmek, başarılı olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "contradict", meaning: "çelişmek, karşı çıkmak", synonyms: [], antonyms: [], example: "" },
+      { word: "defer", meaning: "ertelemek", synonyms: [], antonyms: [], example: "" },
+      { word: "deceit", meaning: "aldatma, hile", synonyms: [], antonyms: [], example: "" },
+      { word: "delay", meaning: "gecikme; geciktirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "compulsion", meaning: "zorlama, dürtü", synonyms: [], antonyms: [], example: "" },
+      { word: "concern", meaning: "endişe; ilgilendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "concession", meaning: "taviz, imtiyaz", synonyms: [], antonyms: [], example: "" },
+      { word: "exterminate", meaning: "yok etmek, kökünü kazımak", synonyms: [], antonyms: [], example: "" },
+      { word: "evasive", meaning: "kaçamak, dolaylı", synonyms: [], antonyms: [], example: "" },
+      { word: "eminent", meaning: "seçkin, ünlü", synonyms: [], antonyms: [], example: "" },
+      { word: "inquisitive", meaning: "meraklı, sorgulayıcı", synonyms: [], antonyms: [], example: "" },
+      { word: "fatigue", meaning: "yorgunluk", synonyms: [], antonyms: [], example: "" },
+      { word: "fetch", meaning: "gidip getirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "spill", meaning: "dökmek, saçmak", synonyms: [], antonyms: [], example: "" },
+      { word: "manufacture", meaning: "üretmek; üretim", synonyms: [], antonyms: [], example: "" },
+      { word: "option", meaning: "seçenek", synonyms: [], antonyms: [], example: "" },
+      { word: "necessary", meaning: "gerekli", synonyms: [], antonyms: [], example: "" },
+      { word: "magnificent", meaning: "muhteşem, görkemli", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 16,
+    words: [
+      { word: "nourish", meaning: "beslemek", synonyms: [], antonyms: [], example: "" },
+      { word: "passion", meaning: "tutku", synonyms: [], antonyms: [], example: "" },
+      { word: "penetrate", meaning: "nüfuz etmek, delmek", synonyms: [], antonyms: [], example: "" },
+      { word: "perennially", meaning: "sürekli olarak, her yıl", synonyms: [], antonyms: [], example: "" },
+      { word: "recurrence", meaning: "tekrarlama, nüks", synonyms: [], antonyms: [], example: "" },
+      { word: "succeed", meaning: "başarmak, ardından gelmek", synonyms: [], antonyms: [], example: "" },
+      { word: "far-fetched", meaning: "inandırıcı olmayan, zorlama", synonyms: [], antonyms: [], example: "" },
+      { word: "ingenious", meaning: "zekice, yaratıcı", synonyms: [], antonyms: [], example: "" },
+      { word: "inhabit", meaning: "yaşamak, ikamet etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "detect", meaning: "tespit etmek, fark etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "upheaval", meaning: "kargaşa, büyük değişim", synonyms: [], antonyms: [], example: "" },
+      { word: "utmost", meaning: "azami, en yüksek", synonyms: [], antonyms: [], example: "" },
+      { word: "wrangle", meaning: "tartışmak, çekişmek", synonyms: [], antonyms: [], example: "" },
+      { word: "witness", meaning: "tanık; tanık olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "yield to", meaning: "boyun eğmek, teslim olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "yell", meaning: "bağırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "senseless", meaning: "anlamsız, mantıksız", synonyms: [], antonyms: [], example: "" },
+      { word: "sentiment", meaning: "duygu, görüş", synonyms: [], antonyms: [], example: "" },
+      { word: "sever", meaning: "koparmak, kesmek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 16-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 17,
+    words: [
+      { word: "accede", meaning: "kabul etmek, katılmak", synonyms: [], antonyms: [], example: "" },
+      { word: "accelerate", meaning: "hızlandırmak, hızlanmak", synonyms: [], antonyms: [], example: "" },
+      { word: "ambiguous", meaning: "belirsiz, iki anlamlı", synonyms: [], antonyms: [], example: "" },
+      { word: "seize", meaning: "ele geçirmek, yakalamak", synonyms: [], antonyms: [], example: "" },
+      { word: "reward", meaning: "ödül; ödüllendirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "wield", meaning: "kullanmak, sahip olmak", synonyms: [], antonyms: [], example: "" },
+      { word: "verdict", meaning: "karar, hüküm", synonyms: [], antonyms: [], example: "" },
+      { word: "unsubstantiated", meaning: "kanıtlanmamış, dayanaksız", synonyms: [], antonyms: [], example: "" },
+      { word: "tangible", meaning: "somut, elle tutulur", synonyms: [], antonyms: [], example: "" },
+      { word: "tender", meaning: "hassas, şefkatli", synonyms: [], antonyms: [], example: "" },
+      { word: "distinctive", meaning: "ayırt edici", synonyms: [], antonyms: [], example: "" },
+      { word: "enterprise", meaning: "girişim, işletme", synonyms: [], antonyms: [], example: "" },
+      { word: "exceed", meaning: "aşmak, geçmek", synonyms: [], antonyms: [], example: "" },
+      { word: "exclusive", meaning: "özel, dışlayıcı", synonyms: [], antonyms: [], example: "" },
+      { word: "concisely", meaning: "özlü biçimde, kısaca", synonyms: [], antonyms: [], example: "" },
+      { word: "conflict", meaning: "çatışma, anlaşmazlık", synonyms: [], antonyms: [], example: "" },
+      { word: "chief", meaning: "başlıca, şef", synonyms: [], antonyms: [], example: "" },
+      { word: "crude", meaning: "ham, kaba", synonyms: [], antonyms: [], example: "" },
+      { word: "indispensable", meaning: "vazgeçilmez", synonyms: [], antonyms: [], example: "" },
+      { word: "range", meaning: "aralık, kapsam", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 18,
+    words: [
+      { word: "proponent", meaning: "savunucu, taraftar", synonyms: [], antonyms: [], example: "" },
+      { word: "surmount", meaning: "üstesinden gelmek", synonyms: [], antonyms: [], example: "" },
+      { word: "intuition", meaning: "sezgi", synonyms: [], antonyms: [], example: "" },
+      { word: "intimacy", meaning: "yakınlık, samimiyet", synonyms: [], antonyms: [], example: "" },
+      { word: "fertile", meaning: "verimli", synonyms: [], antonyms: [], example: "" },
+      { word: "retain", meaning: "elde tutmak, korumak", synonyms: [], antonyms: [], example: "" },
+      { word: "odd", meaning: "tuhaf, garip", synonyms: [], antonyms: [], example: "" },
+      { word: "lucrative", meaning: "kazançlı", synonyms: [], antonyms: [], example: "" },
+      { word: "lay", meaning: "koymak, sermek", synonyms: [], antonyms: [], example: "" },
+      { word: "consume", meaning: "tüketmek", synonyms: [], antonyms: [], example: "" },
+      { word: "explicit", meaning: "açık, net", synonyms: [], antonyms: [], example: "" },
+      { word: "unanimously", meaning: "oy birliğiyle", synonyms: [], antonyms: [], example: "" },
+      { word: "venture", meaning: "girişim; cesaret etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "vice versa", meaning: "tam tersi", synonyms: [], antonyms: [], example: "" },
+      { word: "vicious cycle", meaning: "kısır döngü", synonyms: [], antonyms: [], example: "" },
+      { word: "wage", meaning: "ücret; yürütmek", synonyms: [], antonyms: [], example: "" },
+      { word: "ward off", meaning: "uzak tutmak, savuşturmak", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 18-18", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 18-19", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 18-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 19,
+    words: [
+      { word: "brilliant", meaning: "parlak, harika", synonyms: [], antonyms: [], example: "" },
+      { word: "aggravate", meaning: "kötüleştirmek, ağırlaştırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "affect", meaning: "etkilemek", synonyms: [], antonyms: [], example: "" },
+      { word: "acclaim", meaning: "övgü, alkışlamak", synonyms: [], antonyms: [], example: "" },
+      { word: "enthusiastic", meaning: "hevesli, coşkulu", synonyms: [], antonyms: [], example: "" },
+      { word: "entire", meaning: "tüm, bütün", synonyms: [], antonyms: [], example: "" },
+      { word: "destiny", meaning: "kader", synonyms: [], antonyms: [], example: "" },
+      { word: "consequence", meaning: "sonuç", synonyms: [], antonyms: [], example: "" },
+      { word: "client", meaning: "müşteri, danışan", synonyms: [], antonyms: [], example: "" },
+      { word: "dazzle", meaning: "göz kamaştırmak", synonyms: [], antonyms: [], example: "" },
+      { word: "contrive", meaning: "tasarlamak, başarmak", synonyms: [], antonyms: [], example: "" },
+      { word: "loath", meaning: "isteksiz, gönülsüz", synonyms: [], antonyms: [], example: "" },
+      { word: "obscure", meaning: "belirsiz, gizlemek", synonyms: [], antonyms: [], example: "" },
+      { word: "paramount", meaning: "çok önemli, başlıca", synonyms: [], antonyms: [], example: "" },
+      { word: "foster", meaning: "teşvik etmek, geliştirmek", synonyms: [], antonyms: [], example: "" },
+      { word: "fancy", meaning: "süslü, hayal etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "handle", meaning: "ele almak, yönetmek", synonyms: [], antonyms: [], example: "" },
+      { word: "infringe", meaning: "ihlal etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "interact", meaning: "etkileşim kurmak", synonyms: [], antonyms: [], example: "" },
+      { word: "prohibit", meaning: "yasaklamak", synonyms: [], antonyms: [], example: "" }
+    ]
+  },
+  {
+    day: 20,
+    words: [
+      { word: "submit", meaning: "sunmak, teslim etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "flair", meaning: "yetenek, doğal beceri", synonyms: [], antonyms: [], example: "" },
+      { word: "mishap", meaning: "aksilik, talihsizlik", synonyms: [], antonyms: [], example: "" },
+      { word: "relevant", meaning: "ilgili, alakalı", synonyms: [], antonyms: [], example: "" },
+      { word: "refrain from", meaning: "kaçınmak, sakınmak", synonyms: [], antonyms: [], example: "" },
+      { word: "legacy", meaning: "miras", synonyms: [], antonyms: [], example: "" },
+      { word: "legible", meaning: "okunaklı", synonyms: [], antonyms: [], example: "" },
+      { word: "crucial", meaning: "çok önemli, kritik", synonyms: [], antonyms: [], example: "" },
+      { word: "culminate", meaning: "sonuçlanmak, doruğa ulaşmak", synonyms: [], antonyms: [], example: "" },
+      { word: "delinquency", meaning: "suçluluk, kabahat", synonyms: [], antonyms: [], example: "" },
+      { word: "circumstantial", meaning: "dolaylı, koşullara bağlı", synonyms: [], antonyms: [], example: "" },
+      { word: "confirm", meaning: "doğrulamak, onaylamak", synonyms: [], antonyms: [], example: "" },
+      { word: "condense", meaning: "yoğunlaştırmak, özetlemek", synonyms: [], antonyms: [], example: "" },
+      { word: "disparity", meaning: "farklılık, eşitsizlik", synonyms: [], antonyms: [], example: "" },
+      { word: "admit", meaning: "kabul etmek, itiraf etmek", synonyms: [], antonyms: [], example: "" },
+      { word: "artificial", meaning: "yapay", synonyms: [], antonyms: [], example: "" },
+      { word: "aspire", meaning: "arzulamak, hedeflemek", synonyms: [], antonyms: [], example: "" },
+      { word: "sanction", meaning: "yaptırım; onaylamak", synonyms: [], antonyms: [], example: "" },
+      { word: "tend", meaning: "eğiliminde olmak, ilgilenmek", synonyms: [], antonyms: [], example: "" },
+      { word: "to be added 20-20", meaning: "sonradan eklenecek", synonyms: [], antonyms: [], example: "" }
+    ]
+  }
+];

@@ -1,0 +1,11 @@
+{
+  "name": "YDS/YOKDIL Vocabulary Coach",
+  "short_name": "Vocab Coach",
+  "description": "Mobile-first vocabulary practice for YDS and YOKDIL preparation.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#4f7cff",
+  "orientation": "portrait",
+  "icons": []
+}
